@@ -2,110 +2,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#020617">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020617">
+<title>The Disappearing Workshops of Veneto | Achille Prete</title>
+<meta name="description" content="A personal story and data-driven investigation of artisan metalworking businesses in Veneto, Italy: closures, unpaid invoices, energy, trade and generational succession.">
+<link rel="canonical" href="https://achilleprete.com/veneto-sme-monitor.html">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
 
-  <title>Veneto SME Monitor | Achille Prete</title>
-
-  <meta name="description"
-        content="An independent MATLAB economic research project exploring productivity, financial pressure, late payments, and small manufacturing businesses in Veneto, Italy.">
-
-  <link rel="canonical"
-        href="https://achilleprete.com/veneto-sme-monitor.html">
-
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="assets/css/styles.css">
-
-  <style>
-    .veneto-lead {
-      max-width: 800px;
-      color: var(--muted);
-    }
-
-    .veneto-kicker {
-      color: var(--primary);
-      font-size: .78rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      font-weight: 800;
-    }
-
-    .veneto-hero {
-      padding: 66px 0 50px;
-    }
-
-    .veneto-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      height: 100%;
-    }
-
-    .veneto-panel p,
-    .veneto-panel li {
-      color: var(--muted);
-    }
-
-    .veneto-panel h3 {
-      font-size: 1.12rem;
-    }
-
-    .veneto-number {
-      color: var(--primary);
-      font-weight: 800;
-      font-size: .86rem;
-      letter-spacing: .06em;
-    }
-
-    .veneto-note {
-      border-left: 3px solid var(--primary);
-      background: var(--dark-soft);
-      border-radius: 0 12px 12px 0;
-      padding: 18px 20px;
-      color: var(--muted);
-    }
-
-    .veneto-sources li {
-      margin-bottom: .7rem;
-    }
-
-    .veneto-sources a {
-      color: #94c8ff;
-    }
-
-    .veneto-status {
-      color: #d5e6ff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: .8rem;
-      display: inline-block;
-    }
-
-    @media (max-width: 575.98px) {
-      .veneto-hero {
-        padding: 40px 0 35px;
-      }
-
-      .veneto-panel {
-        padding: 22px;
-      }
-    }
-  </style>
+:root { color-scheme: dark; }
+.veneto-kicker { color:var(--primary,#79b4ff); font-size:.77rem; letter-spacing:.15em; text-transform:uppercase; font-weight:800; }
+.veneto-hero { padding:70px 0 55px; }
+.veneto-lead { color:var(--muted,#a7b5cb); max-width:840px; }
+.veneto-panel { background:var(--card,#111827); border:1px solid var(--border,#334155); border-radius:var(--radius,18px); padding:26px; }
+.veneto-panel p, .veneto-panel li {color:var(--muted,#a7b5cb);}
+.veneto-status {display:inline-block;border:1px solid var(--border,#334155);padding:7px 14px;border-radius:100px;color:#d5e6ff;font-size:.8rem;}
+.veneto-stat {background:var(--card,#111827);border:1px solid var(--border,#334155);border-radius:16px;padding:22px;height:100%;}
+.veneto-stat strong {font-size:clamp(1.65rem,3vw,2.25rem);color:#f4f8ff;display:block;line-height:1.2;}
+.veneto-stat span {font-size:.88rem;color:var(--muted,#a7b5cb);}
+.veneto-note {border-left:3px solid var(--primary,#79b4ff);background:var(--dark-soft,#0c1424);border-radius:0 12px 12px 0;padding:18px 20px;color:var(--muted,#a7b5cb);}
+.veneto-story {font-size:clamp(1.04rem,1.35vw,1.22rem);line-height:1.9;color:#e1e9f6;max-width:900px;}
+.veneto-story strong {color:#fff;}
+.veneto-chapters {display:grid;gap:16px;}
+.veneto-chapter {background:var(--card,#111827);border:1px solid var(--border,#334155);border-radius:18px;overflow:hidden;}
+.veneto-chapter[open] {border-color:#4c79aa;}
+.veneto-chapter summary {display:flex;align-items:center;gap:18px;cursor:pointer;list-style:none;padding:24px 28px;}
+.veneto-chapter summary::-webkit-details-marker {display:none;}
+.veneto-chapter summary:hover, .veneto-chapter summary:focus-visible {background:rgba(96,165,250,.07);}
+.veneto-chapter summary:focus-visible {outline:2px solid #80b8ff;outline-offset:-3px;}
+.veneto-chapter .chapter-number {font-size:.76rem;font-weight:800;letter-spacing:.08em;color:var(--primary,#79b4ff);min-width:34px;}
+.veneto-chapter .chapter-title {font-size:clamp(1.05rem,2vw,1.32rem);font-weight:750;color:#f2f6ff;flex:1;}
+.veneto-chapter .chapter-arrow {font-size:1.35rem;color:#9bbadd;transition:transform .2s;}
+.veneto-chapter[open] .chapter-arrow {transform:rotate(45deg);}
+.veneto-chapter-body {border-top:1px solid var(--border,#334155);padding:24px 28px 28px;}
+.veneto-chapter-body p {color:var(--muted,#a7b5cb);}
+.veneto-chart {position:relative;height:clamp(260px,40vw,400px);margin:20px 0;}
+.veneto-chart-tall {height:clamp(320px,45vw,440px);}
+.veneto-source {font-size:.81rem;color:#a9b9cf;line-height:1.55;}
+.veneto-source a {color:#94c8ff;}
+.veneto-label {color:var(--primary,#79b4ff);text-transform:uppercase;font-size:.77rem;letter-spacing:.13em;font-weight:800;}
+.veneto-find {font-weight:700;color:#e5f1ff!important;}
+.veneto-bullet {padding-left:20px;color:var(--muted,#a7b5cb);}
+.veneto-bullet li {margin-bottom:8px;}
+@media(max-width:575.98px){.veneto-hero{padding:42px 0 36px;}.veneto-chapter summary{padding:18px;gap:12px;}.veneto-chapter-body{padding:20px 18px;}.veneto-panel{padding:22px;}}
+</style>
 </head>
-
 <body id="top">
-
-  <a class="skip-link" href="#main">
-    Skip to content
-  </a>
-
+<a class="skip-link" href="#main">Skip to content</a>
   <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top border-bottom"
        aria-label="Main navigation">
@@ -160,345 +105,76 @@
       </div>
     </div>
   </nav>
-
-  <main id="main">
-
-    <!-- HERO -->
-    <header class="hero-section veneto-hero">
-
-      <div class="container">
-
-        <a class="d-inline-block mb-4"
-           href="index.html#projects">
-          ← Back to projects
-        </a>
-
-        <p class="veneto-kicker">
-          MATLAB · Economic Research · Veneto, Italy
-        </p>
-
-        <h1 class="display-5 fw-bold mb-3">
-          Veneto SME Monitor
-        </h1>
-
-        <p class="lead veneto-lead mb-3">
-          Productivity, financial pressure, and the resilience
-          of small manufacturing businesses.
-        </p>
-
-        <p class="veneto-lead mb-4">
-          An independent research project combining firsthand
-          business experience with transparent economic data
-          analysis. The goal is to investigate the conditions
-          small firms face—not assume the causes of their
-          successes or closures.
-        </p>
-
-        <span class="veneto-status">
-          Research in development · Initial project page
-        </span>
-
-      </div>
-    </header>
-
-    <!-- PERSONAL MOTIVATION -->
-    <section class="py-5 portfolio-section"
-             aria-labelledby="motivation-heading">
-
-      <div class="container">
-
-        <div class="row g-4 align-items-start">
-
-          <div class="col-lg-5">
-
-            <p class="section-label">Why this project</p>
-
-            <h2 id="motivation-heading" class="fw-bold">
-              A question rooted in experience.
-            </h2>
-
-          </div>
-
-          <div class="col-lg-7">
-
-            <p class="veneto-lead">
-              Before moving to the United States and working
-              in information systems, I operated a metalworking
-              business in Italy. I saw how managing operating
-              expenses, fiscal obligations, and delayed or
-              unpaid customer invoices could put pressure on
-              a small company.
-            </p>
-
-            <p class="veneto-lead">
-              That experience motivates this study of Veneto's
-              small-business economy. I want to compare personal
-              observations with official data, understand patterns
-              across manufacturing businesses, and explore how
-              financial stress can affect cash flow.
-            </p>
-
-            <div class="veneto-note">
-              Personal experience informs the research questions;
-              it is not used as statistical evidence. The analysis
-              will distinguish documented observations, model
-              assumptions, and possible explanations.
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH QUESTIONS -->
-    <section class="py-5 project-section portfolio-section"
-             aria-labelledby="questions-heading">
-
-      <div class="container">
-
-        <p class="section-label">Research agenda</p>
-
-        <h2 id="questions-heading" class="fw-bold mb-4">
-          Four questions to investigate
-        </h2>
-
-        <div class="row g-4">
-
-          <!-- BUSINESS DEMOGRAPHY -->
-          <div class="col-md-6">
-
-            <article class="veneto-panel">
-
-              <div class="veneto-number mb-2">
-                01 / BUSINESS DEMOGRAPHY
-              </div>
-
-              <h3>How are manufacturing firms changing?</h3>
-
-              <p class="mb-0">
-                Study business registrations, closures, and
-                the available measures of active businesses
-                across Veneto's provinces and industries.
-              </p>
-
-            </article>
-          </div>
-
-          <!-- PRODUCTIVITY -->
-          <div class="col-md-6">
-
-            <article class="veneto-panel">
-
-              <div class="veneto-number mb-2">
-                02 / PRODUCTIVITY
-              </div>
-
-              <h3>What affects long-term competitiveness?</h3>
-
-              <p class="mb-0">
-                Explore regional productivity, investment,
-                and firm-size patterns using OECD, ISTAT,
-                and Eurostat evidence.
-              </p>
-
-            </article>
-          </div>
-
-          <!-- FINANCIAL PRESSURE -->
-          <div class="col-md-6">
-
-            <article class="veneto-panel">
-
-              <div class="veneto-number mb-2">
-                03 / FINANCIAL PRESSURE
-              </div>
-
-              <h3>How do costs shape resilience?</h3>
-
-              <p class="mb-0">
-                Examine available fiscal and labor-cost
-                measures, clearly separating national
-                indicators from Veneto-specific data.
-              </p>
-
-            </article>
-          </div>
-
-          <!-- LATE PAYMENTS -->
-          <div class="col-md-6">
-
-            <article class="veneto-panel">
-
-              <div class="veneto-number mb-2">
-                04 / CUSTOMER PAYMENTS
-              </div>
-
-              <h3>What happens when invoices are paid late?</h3>
-
-              <p class="mb-0">
-                Create a MATLAB cash-flow stress test for
-                small workshops, with clearly labeled
-                illustrative assumptions.
-              </p>
-
-            </article>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- METHODOLOGY -->
-    <section class="py-5 portfolio-section"
-             aria-labelledby="methods-heading">
-
-      <div class="container">
-
-        <div class="row g-4">
-
-          <div class="col-lg-7">
-
-            <p class="section-label">Research workflow</p>
-
-            <h2 id="methods-heading" class="fw-bold mb-3">
-              Built with MATLAB, one dataset at a time.
-            </h2>
-
-            <div class="veneto-panel">
-
-              <ol class="mb-0">
-
-                <li class="mb-3">
-                  <strong>Collect:</strong>
-                  Locate documented, publicly accessible
-                  regional economic datasets.
-                </li>
-
-                <li class="mb-3">
-                  <strong>Validate:</strong>
-                  Identify geography, industry definitions,
-                  units, missing data, and time coverage.
-                </li>
-
-                <li class="mb-3">
-                  <strong>Analyze:</strong>
-                  Calculate trends, compare provinces,
-                  and test financial scenarios in MATLAB.
-                </li>
-
-                <li>
-                  <strong>Publish:</strong>
-                  Add verified charts, source notes,
-                  and reproducible scripts to this page.
-                </li>
-
-              </ol>
-
-            </div>
-          </div>
-
-          <div class="col-lg-5">
-
-            <p class="section-label">Current status</p>
-
-            <h2 class="fw-bold mb-3">
-              What is available today?
-            </h2>
-
-            <div class="veneto-panel">
-
-              <p>
-                The project scope, research questions,
-                and initial sources are established.
-                The Veneto-specific analytical dataset
-                and results are still being developed.
-              </p>
-
-              <p class="mb-0">
-                Charts and numerical findings will be added
-                only after the source data have been
-                downloaded and checked. No demonstration
-                figures are presented as official statistics.
-              </p>
-
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- DATA SOURCES -->
-    <section class="py-5 project-section portfolio-section"
-             aria-labelledby="sources-heading">
-
-      <div class="container">
-
-        <p class="section-label">Source library</p>
-
-        <h2 id="sources-heading" class="fw-bold mb-3">
-          Research references
-        </h2>
-
-        <p class="veneto-lead mb-4">
-          Starting points for the study. Their geographic
-          coverage and definitions will be checked before
-          combining results.
-        </p>
-
-        <div class="veneto-panel">
-
-          <ul class="veneto-sources mb-0">
-
-            <li>
-              <a href="https://www.oecd.org/en/publications/can-productivity-secure-veneto-s-competitive-future_3065d6c0-en/full-report.html"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                OECD — Can Productivity Secure Veneto's
-                Competitive Future?
-              </a>
-            </li>
-
-            <li>
-              <a href="https://www.unioncamere.gov.it/osservatori-economici/demografia-delle-imprese/movimprese"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                Unioncamere / Movimprese — Business demography
-              </a>
-            </li>
-
-            <li>
-              <a href="https://www.istat.it/"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                ISTAT — Italian national statistics
-              </a>
-            </li>
-
-            <li>
-              <a href="https://ec.europa.eu/eurostat/web/business-demography/information-data"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                Eurostat — Business demography
-              </a>
-            </li>
-
-            <li>
-              <a href="https://single-market-economy.ec.europa.eu/smes/challenges-and-resilience/late-payment/eu-payment-observatory/observatory-analysis_en"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                EU Payment Observatory — Late payment research
-              </a>
-            </li>
-
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
+<main id="main">
+<header class="hero-section veneto-hero">
+<div class="container">
+<a class="d-inline-block mb-4" href="index.html#projects">← Back to projects</a>
+<p class="veneto-kicker">MATLAB · Economic Research · Veneto, Italy</p>
+<h1 class="display-5 fw-bold mb-3">The Disappearing Workshops of Veneto</h1>
+<p class="lead veneto-lead mb-4">My family's metalworking business closed. I wanted to know whether we were an exception—or part of a much bigger change.</p>
+<span class="veneto-status">Evidence-based case study · 2009–2025</span>
+</div>
+</header>
+<section class="py-5 portfolio-section" aria-labelledby="story-heading">
+<div class="container">
+<div class="row g-4"><div class="col-lg-4"><p class="section-label">Why I started</p><h2 class="fw-bold" id="story-heading">It began with my grandfather's workshop.</h2></div>
+<div class="col-lg-8">
+<div class="veneto-story">
+<p>My grandfather started a small metalworking business in Veneto, Italy. Years later, I was running it, dealing with customers, employees, production schedules and all the challenges of keeping a workshop open.</p>
+<p><strong>Some customers didn't pay what they owed us.</strong> The pressure of overdue invoices was one of the reasons I decided to close the business and move to the United States. My father was getting too old to continue operating it, and the family workshop came to an end.</p>
+<p>After moving, I kept wondering: <strong>Was our business an isolated case? Were other metalworking workshops disappearing too? And if so, why?</strong></p>
+<p>Instead of relying on my experience alone, I started collecting official Italian and European data, analyzing it in MATLAB, and testing the explanations that first came to mind.</p>
+</div>
+<div class="veneto-note mt-4">This is an exploratory research project. My family's experience explains why I asked these questions; it is not statistical evidence that other businesses closed for the same reasons.</div>
+</div></div>
+</div>
+</section>
+<section class="py-5 project-section portfolio-section" aria-labelledby="discovery-heading">
+<div class="container">
+<p class="section-label">The first discovery</p><h2 id="discovery-heading" class="fw-bold mb-3">The decline was real.</h2>
+<p class="veneto-lead mb-4">InfoCamere / Unioncamere Movimprese records show a substantial decline in <em>active artisan enterprises</em> manufacturing fabricated metal products (ATECO C25) across Veneto.</p>
+<div class="row g-3 mb-4"><div class="col-md-4"><div class="veneto-stat"><span>Active enterprises · 2009</span><strong>8,699</strong></div></div><div class="col-md-4"><div class="veneto-stat"><span>Active enterprises · 2025</span><strong>6,150</strong></div></div><div class="col-md-4"><div class="veneto-stat"><span>Change · 2009–2025</span><strong>−29.3%</strong></div></div></div>
+<div class="veneto-panel"><h3 class="h5 fw-bold mb-2">Active artisan metalworking enterprises, Veneto</h3><div class="veneto-chart"><canvas id="firmsChart" role="img" aria-label="Line chart of active artisan metalworking enterprises in Veneto declining from 8699 in 2009 to 6150 in 2025"></canvas></div><p class="veneto-source mb-0">Source: <a href="https://www.infocamere.it/movimprese" target="_blank" rel="noopener noreferrer">InfoCamere / Unioncamere Movimprese</a>, annual artisan enterprise archives, Veneto, ATECO C25. Active-enterprise stock is not the same as the number of closures. Pre-2009 DJ28 data are excluded because the classifications are not directly comparable.</p></div>
+</div>
+</section>
+<section class="py-5 portfolio-section" aria-labelledby="hypotheses-heading">
+<div class="container">
+<p class="section-label">Follow the evidence</p><h2 id="hypotheses-heading" class="fw-bold mb-2">What could explain the decline?</h2>
+<p class="veneto-lead mb-4">Select a question to reveal the dataset, what I tested, and what the results do—or do not—tell us.</p>
+<div class="veneto-chapters">
+<details class="veneto-chapter" id="late-payments"><summary><span class="chapter-number">01</span><span class="chapter-title">Are late customer payments the main explanation?</span><span class="chapter-arrow" aria-hidden="true">+</span></summary>
+<div class="veneto-chapter-body"><p><strong>This was my starting hypothesis.</strong> Unpaid and overdue invoices hurt my own business, so I initially suspected worsening payment delays might explain the wider decline.</p>
+<p class="veneto-find">What we found: a national microenterprise payment-delay series does not show an uninterrupted worsening trend.</p>
+<div class="veneto-chart"><canvas id="paymentsChart" role="img" aria-label="Annual days past payment terms for Italian microenterprises, 2008 to 2024"></canvas></div>
+<p>In the OECD/Cerved series, days past agreed payment terms for Italian microenterprises went from about <strong>15.7 days in 2008</strong> to <strong>9.0 days in 2024</strong>. That runs against a simple story that payment delays steadily worsened everywhere. <strong>It does not disprove the impact of unpaid invoices</strong> on individual workshops, nor does it isolate Veneto or C25.</p>
+<p class="veneto-source mb-0">Source: <a href="https://www.oecd.org/en/publications/financing-smes-and-entrepreneurs-2026_bb7fc5c4-en/italy_c6adf856-en.html" target="_blank" rel="noopener noreferrer">OECD, Financing SMEs and Entrepreneurs 2026 — Italy</a>, microenterprise payment-delay series (Cerved Payline). National indicator, not a Veneto artisan closure dataset.</p></div></details>
+<details class="veneto-chapter" id="energy"><summary><span class="chapter-number">02</span><span class="chapter-title">Did rising energy prices force workshops out?</span><span class="chapter-arrow" aria-hidden="true">+</span></summary>
+<div class="veneto-chapter-body"><p>Electricity is an important cost for many metalworking operations. I compared changes in Italian non-household electricity prices with annual changes in the number of Veneto artisan metalworking enterprises.</p>
+<div class="row g-3 my-2"><div class="col-md-6"><div class="veneto-stat"><span>Same-year Pearson correlation</span><strong>+0.231</strong></div></div><div class="col-md-6"><div class="veneto-stat"><span>One-year-lag correlation</span><strong>+0.098</strong></div></div></div>
+<div class="veneto-chart"><canvas id="energyChart" role="img" aria-label="Italian non-household electricity prices, 2008 to 2025"></canvas></div>
+<p class="veneto-find">Finding: the tested annual-change correlations were weak.</p>
+<p>That does not mean energy costs were harmless. The series is a <strong>national price proxy</strong>, not the actual energy bills of Veneto workshops; the simple correlations cannot isolate the role of energy in business closure decisions.</p>
+<p class="veneto-source mb-0">Source: <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en" target="_blank" rel="noopener noreferrer">Eurostat nrg_pc_205</a>, Italy, non-household electricity band IB (20–499 MWh), EUR/kWh, excluding VAT and recoverable taxes; annual average of semester values. MATLAB exploratory correlations.</p></div></details>
+<details class="veneto-chapter" id="germany"><summary><span class="chapter-number">03</span><span class="chapter-title">Did weaker German industry reduce demand?</span><span class="chapter-arrow" aria-hidden="true">+</span></summary>
+<div class="veneto-chapter-body"><p>Veneto manufacturers participate in European supply chains. I compared German manufacturing production with Veneto's stock of active artisan C25 enterprises.</p>
+<div class="veneto-chart"><canvas id="germanyChart" role="img" aria-label="Comparison of German manufacturing and Veneto active artisan metalworking enterprises, indexed to 2009 equals 100"></canvas></div>
+<div class="row g-3 my-2"><div class="col-md-6"><div class="veneto-stat"><span>Same-year change correlation</span><strong>+0.119</strong></div></div><div class="col-md-6"><div class="veneto-stat"><span>German growth, one year before Veneto change</span><strong>−0.324</strong></div></div></div>
+<p class="veneto-find">Finding: German manufacturing grew for much of 2009–2018 while Veneto artisan businesses continued declining.</p><p>Germany may matter to regional customers and subcontractors, but these calculations do not identify a clear direct relationship to artisan enterprise counts. German production is not the same thing as Veneto's exports or a workshop's orders.</p>
+<p class="veneto-source mb-0">Sources: <a href="https://ec.europa.eu/eurostat/databrowser/view/sts_inpr_m/default/table?lang=en" target="_blank" rel="noopener noreferrer">Eurostat sts_inpr_m</a> (Germany manufacturing, seasonally and calendar adjusted, index 2021=100) and <a href="https://www.infocamere.it/movimprese" target="_blank" rel="noopener noreferrer">Movimprese</a>. Both rebased to 2009=100 for visualization.</p></div></details>
+<details class="veneto-chapter" id="succession"><summary><span class="chapter-number">04</span><span class="chapter-title">Are aging owners and missing successors part of the problem?</span><span class="chapter-arrow" aria-hidden="true">+</span></summary>
+<div class="veneto-chapter-body"><p>This possibility is particularly personal to me: when I left, my father was too old to keep our family workshop running. Official Vicenza data show a major change in the ages of people holding positions in artisan businesses.</p>
+<div class="veneto-chart veneto-chart-tall"><canvas id="agingChart" role="img" aria-label="2015 and 2025 numbers of Vicenza artisan business representatives aged 30 to 49 and 50 to 69"></canvas></div>
+<p class="veneto-find">Among artisan business representatives in Vicenza, ages 30–49 fell 42.9%, while ages 50–69 rose 18.2% between 2015 and 2025.</p>
+<p>Separate Excelsior recruitment data also show difficulty filling many skilled metalworking roles. Together these findings make <strong>generational replacement worth further investigation</strong>; they do not tell us how many C25 firms closed because their owners retired without successors.</p>
+<p class="veneto-source mb-0">Sources: <a href="https://www.vi.camcom.it/it/servizi/studi-statistica-e-ricerca-economica/economia-vicentina-flash.html" target="_blank" rel="noopener noreferrer">Camera di Commercio di Vicenza, Economia Vicentina Flash (2025)</a> and <a href="https://www.vi.camcom.it/it/servizi/studi-statistica-e-ricerca-economica/indagine-excelsior.html" target="_blank" rel="noopener noreferrer">Unioncamere Excelsior, Vicenza 2025</a>. Age figures refer to business representatives in <em>all artisan sectors</em>, not just C25.</p></div></details>
+<details class="veneto-chapter" id="open-questions"><summary><span class="chapter-number">05</span><span class="chapter-title">What about migration, wages and taxes?</span><span class="chapter-arrow" aria-hidden="true">+</span></summary>
+<div class="veneto-chapter-body"><p>Three questions remain open: Are young adults leaving Veneto? Are skilled metalworking wages attractive relative to living costs and opportunities elsewhere? And what is the gap between employers' labor costs and workers' take-home pay?</p>
+<p><strong>Research status:</strong> hypotheses identified; these variables have not yet been integrated into the same validated Veneto C25 statistical analysis. I will not present them as established explanations until comparable data are assembled.</p>
+<p class="veneto-source mb-0">Potential official sources: <a href="https://www.istat.it/" target="_blank" rel="noopener noreferrer">ISTAT</a> migration and earnings data; <a href="https://www.inps.it/" target="_blank" rel="noopener noreferrer">INPS</a> wage records; <a href="https://www.oecd.org/en/topics/tax.html" target="_blank" rel="noopener noreferrer">OECD</a> labor taxation data.</p></div></details>
+</div></div></section>
+<section class="py-5 project-section portfolio-section" aria-labelledby="conclusion-heading"><div class="container"><p class="section-label">What I learned</p><h2 id="conclusion-heading" class="fw-bold mb-4">A closure is not always a failed business.</h2><div class="veneto-panel"><p>My family workshop's story began with payment problems and ended without a successor. The regional data reveal that many artisan metalworking enterprises have disappeared from the active business stock, but the numbers alone cannot tell us why each one left.</p><p>The analyses so far do not identify one simple economic cause. The aging of artisan business representatives and the challenges of finding skilled workers offer a compelling direction for future research, alongside demand and operating costs.</p><p class="mb-0"><strong>The central lesson:</strong> a declining count of workshops is evidence of structural change, not proof that every workshop became financially unviable.</p></div></div></section>
+<section class="py-5 portfolio-section" aria-labelledby="method-heading"><div class="container"><p class="section-label">Research method</p><h2 id="method-heading" class="fw-bold mb-3">Built in MATLAB, checked against original sources.</h2><div class="row g-4"><div class="col-lg-7"><div class="veneto-panel"><p>I downloaded and parsed historical Movimprese artisan archives, queried Eurostat's JSON API, calculated annual trends and Pearson correlations in MATLAB, and visualized the results here using Chart.js.</p><ul class="veneto-bullet mb-0"><li>Research population: registered artisan enterprises, ATECO C25, Veneto.</li><li>Primary period: 2009–2025; 2005–2008 DJ28 records kept separate because of classification changes.</li><li>Correlations are descriptive, not causal estimates.</li><li>Countrywide and province-wide contextual indicators are labeled separately from Veneto C25 statistics.</li></ul></div></div><div class="col-lg-5"><div class="veneto-panel"><h3 class="h5 fw-bold mb-3">Primary sources</h3><ul class="veneto-bullet mb-0"><li><a href="https://www.infocamere.it/movimprese" target="_blank" rel="noopener noreferrer">InfoCamere / Movimprese</a></li><li><a href="https://ec.europa.eu/eurostat/" target="_blank" rel="noopener noreferrer">Eurostat</a></li><li><a href="https://www.vi.camcom.it/it/servizi/studi-statistica-e-ricerca-economica/economia-vicentina-flash.html" target="_blank" rel="noopener noreferrer">CCIAA Vicenza</a></li><li><a href="https://www.oecd.org/en/publications/financing-smes-and-entrepreneurs-2026_bb7fc5c4-en/italy_c6adf856-en.html" target="_blank" rel="noopener noreferrer">OECD — Italy SME finance</a></li><li><a href="https://www.unioncamere.gov.it/" target="_blank" rel="noopener noreferrer">Unioncamere / Excelsior</a></li></ul></div></div></div></div></section>
+</main>
   <!-- FOOTER -->
   <footer class="py-4 border-top">
 
@@ -515,10 +191,41 @@
 
     </div>
   </footer>
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-  </script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  if (!window.Chart) return;
+  Chart.defaults.color = '#bdcbe0';
+  Chart.defaults.font.family = 'system-ui, -apple-system, Segoe UI, sans-serif';
+  Chart.defaults.borderColor = 'rgba(148,163,184,.17)';
+  const years = Array.from({length:17},(_,i)=>2009+i);
+  const firms = [8699,8466,8236,7978,7694,7530,7325,7182,7064,6980,6846,6653,6643,6558,6496,6339,6150];
+  const german = [82.958,92.6,100.65,100.09,100.38,102.28,102.7,103.72,107.14,108.38,105.17,94.867,99.325,99.275,98.608,94.058,93.258];
+  const payYears = Array.from({length:17},(_,i)=>2008+i);
+  const paymentDays = [15.7,17.0,16.9,15.7,17.3,16.4,15.7,15,13.7,12.9,13.0,13.0,14.6,12.1,10.3,10.4,9.0];
+  const elecYears = Array.from({length:18},(_,i)=>2008+i);
+  const elecPrice = [.1576,.1587,.15385,.17965,.19235,.19665,.1974,.1877,.1806,.1724,.16365,.18775,.16995,.19285,.3057,.277,.25365,.2487];
+  const instances = new Map();
+  const options = (yLabel) => ({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{usePointStyle:true,boxWidth:9}},tooltip:{backgroundColor:'#101b30',borderColor:'#446080',borderWidth:1}},scales:{x:{grid:{display:false},title:{display:true,text:'Year'}},y:{beginAtZero:false,title:{display:true,text:yLabel}}}});
+  const series = (label,data,color) => ({label,data,borderColor:color,backgroundColor:color,pointBackgroundColor:color,pointRadius:2.8,pointHoverRadius:5,borderWidth:2.7,tension:.18});
+  function draw(id,config) {if(instances.has(id))return; const canvas=document.getElementById(id); if(!canvas)return; instances.set(id,new Chart(canvas,config));}
+  draw('firmsChart',{type:'line',data:{labels:years,datasets:[series('Active artisan C25 enterprises',firms,'#79b4ff')]},options:options('Enterprises')});
+  const configs = {
+    paymentsChart:()=>({type:'line',data:{labels:payYears,datasets:[series('Days beyond payment terms',paymentDays,'#f5ad72')]},options:options('Days late')}),
+    energyChart:()=>({type:'line',data:{labels:elecYears,datasets:[series('Italy electricity price (EUR/kWh)',elecPrice,'#f5ad72')]},options:options('EUR / kWh')}),
+    germanyChart:()=>({type:'line',data:{labels:years,datasets:[series('Veneto active firms',firms.map(v=>100*v/firms[0]),'#79b4ff'),series('German manufacturing',german.map(v=>100*v/german[0]),'#f5ad72')]},options:options('Index (2009 = 100)')}),
+    agingChart:()=>({type:'bar',data:{labels:['Age 30–49','Age 50–69'],datasets:[{label:'2015',data:[17188,13983],backgroundColor:'#79b4ff',borderRadius:5},{label:'2025',data:[9811,16522],backgroundColor:'#f5ad72',borderRadius:5}]},options:{...options('Business representatives'),scales:{x:{grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'People'}}}}})
+  };
+  document.querySelectorAll('details.veneto-chapter').forEach(detail=>{
+    detail.addEventListener('toggle',()=>{
+      if(!detail.open)return;
+      const canvas=detail.querySelector('canvas');
+      if(canvas && configs[canvas.id]) draw(canvas.id,configs[canvas.id]());
+    });
+  });
+})();
+</script>
 </body>
 </html>
